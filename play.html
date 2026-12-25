@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slot Car Legends</title>
+<meta name="description" content="Open this link on an iPhone or iPad with the game Slot Car Legends.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Come and race in Slot Car Legends">
+<meta property="og:description" content="Open this link on an iPhone or iPad with the game.">
+<meta property="og:image" content="https://liamlharris.github.io/slot-racers-site/play.jpg">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.6 -apple-system, system-ui, sans-serif; max-width: 34rem; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
+  img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 1.5rem 0 .25rem; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .25rem; }
+  p { margin: .5rem 0; }
+  .button { display: block; box-sizing: border-box; width: 100%; margin: 1.25rem 0 0; padding: .85rem 1rem; border: 0; border-radius: 16px;
+            background: #1d8a45; color: #fff; font: inherit; font-size: 1.15rem; font-weight: 700; text-align: center; text-decoration: none; }
+  .quiet { background: rgba(128, 128, 128, .22); color: inherit; font-size: 1rem; margin-top: .75rem; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<img src="play.jpg" width="1200" height="630" alt="Four slot cars go through a bend on a table with a toy castle">
+
+<h1 id="title">Slot Car Legends</h1>
+<p id="text">This page opens a table or a race that a friend has sent you. A part of the link is missing. Ask your friend to send it again.</p>
+<noscript><p>Switch on JavaScript in the settings of your browser to open the link.</p></noscript>
+<a class="button" id="open" hidden>Open in the game</a>
+
+<div id="table" hidden>
+<button class="button quiet" id="copy" type="button">Copy the table</button>
+<h2>It does not open?</h2>
+<p>Tap Copy the table. Then start the game, open the Workshop and tap Paste.</p>
+</div>
+
+<div id="race" hidden>
+<h2>It does not open?</h2>
+<p>Start the game, open Friends and tap Far away. Then type in this code: <strong id="code"></strong></p>
+</div>
+
+<h2>You don't have the game yet?</h2>
+<p>Slot Car Legends is a game for iPhone and iPad. Get it in the App Store, then come back and open this link again.</p>
+
+<p><a href="support.html">Help</a> · <a href="privacy.html">Privacy policy</a></p>
+
+<script>
+  // What stands behind the # stays in this browser. The website never gets to see it.
+  var link = location.hash.slice(1);
+  try { link = decodeURIComponent(link); } catch (e) {}
+  var table = /SR\d+-[A-Za-z0-9_-]+/.exec(link), race = /^race-(\d{2})(\d{3})-\d+$/.exec(link);
+  function show(id) { document.getElementById(id).hidden = false; }
+  function say(id, text) { document.getElementById(id).textContent = text; }
+  if (table) {
+    say('title', 'A table for you');
+    say('text', 'A friend has built a table in Slot Car Legends. Try it, and keep it if you like it.');
+    show('table');
+    document.getElementById('copy').onclick = function () {
+      navigator.clipboard.writeText(table[0]).then(function () { say('copy', 'Copied'); }, function () { say('copy', 'Copying did not work'); });
+    };
+  } else if (race) {
+    say('title', 'A friend wants to race you');
+    say('text', 'The race is in Slot Car Legends, and your friend is waiting there.');
+    say('code', race[1] + ' ' + race[2]);
+    show('race');
+  }
+  if (table || race) {
+    document.getElementById('open').href = "slotcarlegends://play#" + (table || race)[0];
+    show('open');
+  }
+  // Another link that is opened in the same tab changes only what stands behind the #.
+  window.onhashchange = function () { location.reload(); };
+</script>
+</body>
+</html>
